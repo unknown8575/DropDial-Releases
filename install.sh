@@ -81,9 +81,24 @@ main() {
     done
     version="$(jget "${work}/release.json" tag_name)"; version="${version#v}"
     [ -n "${url}" ] || fail "the newest release has no download for this Mac yet."
+    # GitHub publishes each file's SHA-256 ("sha256:<hex>"); use it when it is there.
+    local digest
+    digest="$(jget "${work}/release.json" "assets.${i}.digest")"
+    case "${digest}" in sha256:*) sha="$(printf '%s' "${digest#sha256:}" | tr 'A-F' 'a-f')" ;; esac
+  elif ! printf '%s' "${sha}" | grep -Eq '^[0-9a-f]{64}$'; then
+    # latest.json always carries the fingerprint (the app refuses an update without one, and so does this script).
+    fail "the update information has no valid fingerprint for this Mac."
   fi
+  # Exactly https://github.com/<repo>/releases/download/<tag>/<file>, in plain characters, as the app checks it:
+  # no "..", no encoded characters, no query, so curl can't be led to another repository or server.
+  local rest="${url#https://github.com/${repo}/releases/download/}"
   case "${url}" in
     "https://github.com/${repo}/releases/download/"*) ;;
+    *) fail "the download address in the release isn't DropDial's own." ;;
+  esac
+  case "${rest}" in
+    */*/*|*..*|*[!A-Za-z0-9._/-]*|/*|*/|*/.*) fail "the download address in the release isn't DropDial's own." ;;
+    */*) ;;
     *) fail "the download address in the release isn't DropDial's own." ;;
   esac
 
