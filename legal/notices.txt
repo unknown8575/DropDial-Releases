@@ -7,7 +7,7 @@ license texts are in this folder.
 
 | Component | Version | License | Use |
 |---|---|---|---|
-| Electron (Chromium, Node.js) | 44.9.3 | MIT (Chromium: BSD-style and others, see LICENSES.chromium.html inside the app) | Application runtime |
+| Electron (Chromium, Node.js) | 44.13.3 | MIT (Chromium: BSD-style and others, see LICENSES.chromium.html inside the app) | Application runtime |
 | FFmpeg (static build) | 6.1.x / 7.0.x | GPL-3.0 build (see `GPL-3.0.txt` and FFmpeg-*-build.txt) | Audio and video engine; runs as a separate program |
 | pdf.js (pdfjs-dist) | 6.4.299 | Apache-2.0 | PDF rendering and text extraction |
 | pdf-lib | 1.17.1 | MIT | PDF creation, merge, split, metadata |
@@ -24,7 +24,7 @@ license texts are in this folder.
 | @noble/ciphers (ChaCha20-Poly1305 only) | 2.4.0 | MIT (see `noble-ciphers.txt`) | Encryption on the Send from Phone page; vendored in `src/phone/vendor/noble-ciphers` from the npm package (sha512 `AnjFn0Jv92laAkvMrghlFZq4qQCIN/4DxFV/eooqtC2YTjB7kBeLMS2T9KJX4Dn+ZVXLOwK0lSgqDtx9gvxtiw==`) |
 | @noble/curves (X25519 only: `utils.js`, `abstract/curve.js`, `abstract/modular.js`, `abstract/montgomery.js`) | 2.4.0 | MIT (see `noble-curves.txt`) | Key exchange on the Send from Phone page; vendored in `src/phone/vendor/noble-curves` from the npm package (sha512 `P4/62zrgfH33CneE3Dn4WhJVA22YUU0eR51wKIan4NVRvwsA0YnPTwWGpNbpuacSujmSFLvyzpyuR30+fbq2Ew==`); only change: the `@noble/hashes/utils.js` import points to the vendored copy |
 | @noble/hashes (SHA-256, HMAC, HKDF: `utils.js`, `sha2.js`, `_md.js`, `_u64.js`, `hmac.js`, `hkdf.js`) | 2.4.0 | MIT (see `noble-hashes.txt`) | Key derivation on the Send from Phone page; vendored in `src/phone/vendor/noble-hashes` from the npm package (sha512 `X5XaVWZIBCT7HHZGm5I7ZQXDwLG+bGXuSrMQAW+7Zvl87h1kmc1ZB1VSRJcpUfoUrGQp4Fkoxm5kZ+Ms+aW+eA==`) |
-| Papa Parse | 5.7.0 | MIT | Reading CSV bank statements |
+| Papa Parse | 5.7.1 | MIT | Reading CSV bank statements |
 | Preact | 10.29.8 | MIT | Interface rendering |
 | htm | 3.1.1 | Apache-2.0 | Interface templates |
 | Lucide icons | 1.61.0 | ISC | Interface icons |

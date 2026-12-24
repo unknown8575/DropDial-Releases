@@ -91,7 +91,7 @@ main() {
   fi
   # Exactly https://github.com/<repo>/releases/download/<tag>/<file>, in plain characters, as the app checks it:
   # no "..", no encoded characters, no query, so curl can't be led to another repository or server.
-  local rest="${url#https://github.com/${repo}/releases/download/}"
+  local rest="${url#"https://github.com/${repo}/releases/download/"}"
   case "${url}" in
     "https://github.com/${repo}/releases/download/"*) ;;
     *) fail "the download address in the release isn't DropDial's own." ;;

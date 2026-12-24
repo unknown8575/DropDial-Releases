@@ -1,2 +1,2 @@
-/*! DropDial 1.5.0 · © 2026 Yash Gupta. All rights reserved. https://unknown8575.github.io/DropDial-Releases/ */
+/*! DropDial 1.5.2 · © 2026 Yash Gupta. All rights reserved. https://unknown8575.github.io/DropDial-Releases/ */
 import{run as d,buffers as o}from"./host.js";self.addEventListener("message",async t=>{const e=t.data;if(!e||e.dd!==1)return;const s=await d(e.op,e.args);let r=[];s.ok&&(r=[...o(s.result)]);try{self.postMessage({dd:1,id:e.id,...s},r)}catch(a){self.postMessage({dd:1,id:e.id,ok:!1,error:{message:"The result could not be returned: "+a.message,user:!1}})}}),self.postMessage({dd:1,ready:!0});
